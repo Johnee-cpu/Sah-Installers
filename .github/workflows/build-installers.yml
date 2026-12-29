@@ -114,7 +114,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Build Sah client & add Capacitor iOS
         working-directory: sah-src
         env:
@@ -124,14 +123,9 @@ jobs:
           npm run build -w shared
           npm run build -w client
          npm install -w @sah/client @capacitor/core@^8.0.0 @capacitor/ios@^8.0.0 --legacy-peer-deps
-
-
-
-
           cd client
           npx cap add ios
           rm -f ios/App/CapApp-SPM/Package.resolved
-
           npx cap sync ios
 
       - name: Build Unsigned iOS .app & package .ipa
