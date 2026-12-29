@@ -122,8 +122,8 @@ jobs:
           npm ci
           npm run build -w shared
           npm run build -w client
-         npm install -w @sah/client @capacitor/core@^8.0.0 @capacitor/ios@^8.0.0 --legacy-peer-deps
-          cd client
+       npm install -w @sah/client @capacitor/core@^8.0.0 @capacitor/ios@^8.0.0 --legacy-peer-deps
+       cd client
           npx cap add ios
           rm -f ios/App/CapApp-SPM/Package.resolved
           npx cap sync ios
