@@ -123,9 +123,13 @@ jobs:
           npm ci
           npm run build -w shared
           npm run build -w client
-          npm install -w @sah/client @capacitor/ios
+          npm install -w @sah/client @capacitor/ios@^8.0.0
+
+
           cd client
           npx cap add ios
+          rm -f ios/App/CapApp-SPM/Package.resolved
+
           npx cap sync ios
 
       - name: Build Unsigned iOS .app & package .ipa
