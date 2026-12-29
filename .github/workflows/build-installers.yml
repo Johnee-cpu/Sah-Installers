@@ -83,6 +83,16 @@ jobs:
       - name: Copy built web + Stockfish 19 WASM into Electron shell
         run: cp -R sah-src/client/dist desktop/web
 
+      - name: Compile universal macOS native SFSpeechRecognizer helper
+        working-directory: desktop
+        run: |
+          mkdir -p bin
+          swiftc -O -target arm64-apple-macos12.0 mac-speech.swift -framework Speech -framework AVFoundation -o bin/sah-mac-speech-arm64
+          swiftc -O -target x86_64-apple-macos12.0 mac-speech.swift -framework Speech -framework AVFoundation -o bin/sah-mac-speech-x64
+          lipo -create bin/sah-mac-speech-arm64 bin/sah-mac-speech-x64 -output bin/sah-mac-speech
+          rm -f bin/sah-mac-speech-arm64 bin/sah-mac-speech-x64
+          chmod +x bin/sah-mac-speech
+
       - name: Build macOS Installer (.dmg)
         working-directory: desktop
         run: |
@@ -128,6 +138,17 @@ jobs:
           npx cap add ios
           rm -f ios/App/CapApp-SPM/Package.resolved
           npx cap sync ios
+
+      - name: Configure iOS Microphone, Speech Recognition & sahchess:// URL scheme
+        working-directory: sah-src/client/ios/App/App
+        run: |
+          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'Sah Chess uses your microphone for voice chess moves and accessibility controls.'" Info.plist || /usr/libexec/PlistBuddy -c "Set :NSMicrophoneUsageDescription 'Sah Chess uses your microphone for voice chess moves and accessibility controls.'" Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSSpeechRecognitionUsageDescription string 'Sah Chess uses Speech Recognition to understand spoken chess moves in 9 languages.'" Info.plist || /usr/libexec/PlistBuddy -c "Set :NSSpeechRecognitionUsageDescription 'Sah Chess uses Speech Recognition to understand spoken chess moves in 9 languages.'" Info.plist
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes array" Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0 dict" Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLName string 'run.cloud.sahchess'" Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string 'sahchess'" Info.plist || true
 
       - name: Build Unsigned iOS .app & package .ipa
         working-directory: sah-src/client/ios/App
