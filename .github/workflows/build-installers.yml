@@ -1,0 +1,144 @@
+name: Build Windows, macOS & iOS Installers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  windows-installer:
+    name: Windows (.exe)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Sah-Installers
+        uses: actions/checkout@v4
+
+      - name: Checkout Sah Web App
+        uses: actions/checkout@v4
+        with:
+          repository: Johnee-cpu/Sah
+          ref: main
+          path: sah-src
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build Sah client for Desktop
+        working-directory: sah-src
+        env:
+          VITE_API_ORIGIN: https://sah-chess.cloud.run
+        run: |
+          npm ci
+          npm run build -w shared
+          npm run build -w client
+
+      - name: Copy built web + Stockfish 19 WASM into Electron shell
+        shell: pwsh
+        run: |
+          Copy-Item -Recurse -Force sah-src/client/dist desktop/web
+
+      - name: Build Windows Installer (.exe)
+        working-directory: desktop
+        run: |
+          npm install
+          npm run build:win
+
+      - name: Upload Windows Installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: sah-windows-exe
+          path: desktop/dist/*.exe
+          retention-days: 30
+
+  macos-installer:
+    name: macOS (.dmg)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Sah-Installers
+        uses: actions/checkout@v4
+
+      - name: Checkout Sah Web App
+        uses: actions/checkout@v4
+        with:
+          repository: Johnee-cpu/Sah
+          ref: main
+          path: sah-src
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build Sah client for Desktop
+        working-directory: sah-src
+        env:
+          VITE_API_ORIGIN: https://sah-chess.cloud.run
+        run: |
+          npm ci
+          npm run build -w shared
+          npm run build -w client
+
+      - name: Copy built web + Stockfish 19 WASM into Electron shell
+        run: cp -R sah-src/client/dist desktop/web
+
+      - name: Build macOS Installer (.dmg)
+        working-directory: desktop
+        run: |
+          npm install
+          npm run build:mac
+
+      - name: Upload macOS DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: sah-macos-dmg
+          path: desktop/dist/*.dmg
+          retention-days: 30
+
+  ios-package:
+    name: iOS (unsigned .ipa)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Sah-Installers
+        uses: actions/checkout@v4
+
+      - name: Checkout Sah Web App
+        uses: actions/checkout@v4
+        with:
+          repository: Johnee-cpu/Sah
+          ref: main
+          path: sah-src
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build Sah client & add Capacitor iOS
+        working-directory: sah-src
+        env:
+          VITE_API_ORIGIN: https://sah-chess.cloud.run
+        run: |
+          npm ci
+          npm run build -w shared
+          npm run build -w client
+          npm install -w @sah/client @capacitor/ios
+          cd client
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Build Unsigned iOS .app & package .ipa
+        working-directory: sah-src/client/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r Sah-unsigned.ipa Payload
+
+      - name: Upload iOS Unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: sah-ios-unsigned-ipa
+          path: sah-src/client/ios/App/Sah-unsigned.ipa
+          retention-days: 30
