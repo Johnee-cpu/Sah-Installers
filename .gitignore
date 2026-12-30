@@ -3,3 +3,8 @@ desktop/dist/
 desktop/web/
 sah-src/
 .DS_Store
+*.apk
+*.ipa
+*.dmg
+*.exe
+*.log

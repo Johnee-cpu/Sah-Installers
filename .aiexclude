@@ -1,0 +1,29 @@
+# Dependencies, cloned source & build outputs
+node_modules/
+sah-src/
+desktop/dist/
+desktop/web/
+**/dist/
+**/build/
+*.tsbuildinfo
+
+# Massive lockfiles & logs
+package-lock.json
+*.log
+
+# Binary installers & media
+*.apk
+*.ipa
+*.dmg
+*.exe
+*.png
+*.jpg
+*.jpeg
+*.icns
+*.ico
+*.wasm
+
+# Local metadata
+.DS_Store
+.env
+.env.*
