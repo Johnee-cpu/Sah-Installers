@@ -1,7 +1,7 @@
 {
   "name": "sah-desktop",
   "version": "1.1.0",
-  "description": "Sah Chess desktop application (Windows .exe & macOS .dmg) with offline Stockfish 19 WASM and native voice control",
+  "description": "GrandSquare Chess desktop application (Windows .exe & macOS .dmg) with offline Stockfish 19 WASM and native voice control",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
@@ -14,13 +14,13 @@
   },
   "build": {
     "appId": "run.cloud.sahchess.desktop",
-    "productName": "Sah Chess",
+    "productName": "GrandSquare Chess",
     "directories": {
       "output": "dist"
     },
     "protocols": [
       {
-        "name": "Sah Chess",
+        "name": "GrandSquare Chess",
         "schemes": ["sahchess"]
       }
     ],
@@ -54,8 +54,8 @@
         }
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Sah Chess uses your microphone for hands-free voice chess moves and accessibility controls.",
-        "NSSpeechRecognitionUsageDescription": "Sah Chess uses Apple Speech Recognition to understand spoken chess moves in 9 languages."
+        "NSMicrophoneUsageDescription": "GrandSquare Chess uses your microphone for hands-free voice chess moves and accessibility controls.",
+        "NSSpeechRecognitionUsageDescription": "GrandSquare Chess uses Apple Speech Recognition to understand spoken chess moves in 9 languages."
       },
       "identity": null
     }

@@ -142,8 +142,8 @@ jobs:
       - name: Configure iOS Microphone, Speech Recognition & sahchess:// URL scheme
         working-directory: sah-src/client/ios/App/App
         run: |
-          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'Sah Chess uses your microphone for voice chess moves and accessibility controls.'" Info.plist || /usr/libexec/PlistBuddy -c "Set :NSMicrophoneUsageDescription 'Sah Chess uses your microphone for voice chess moves and accessibility controls.'" Info.plist
-          /usr/libexec/PlistBuddy -c "Add :NSSpeechRecognitionUsageDescription string 'Sah Chess uses Speech Recognition to understand spoken chess moves in 9 languages.'" Info.plist || /usr/libexec/PlistBuddy -c "Set :NSSpeechRecognitionUsageDescription 'Sah Chess uses Speech Recognition to understand spoken chess moves in 9 languages.'" Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'GrandSquare Chess uses your microphone for voice chess moves and accessibility controls.'" Info.plist || /usr/libexec/PlistBuddy -c "Set :NSMicrophoneUsageDescription 'GrandSquare Chess uses your microphone for voice chess moves and accessibility controls.'" Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSSpeechRecognitionUsageDescription string 'GrandSquare Chess uses Speech Recognition to understand spoken chess moves in 9 languages.'" Info.plist || /usr/libexec/PlistBuddy -c "Set :NSSpeechRecognitionUsageDescription 'GrandSquare Chess uses Speech Recognition to understand spoken chess moves in 9 languages.'" Info.plist
           /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes array" Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0 dict" Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLName string 'run.cloud.sahchess'" Info.plist || true

@@ -246,13 +246,13 @@ function registerIpc() {
           if (!granted) {
             return {
               ok: false,
-              error: 'Microphone permission denied. Enable Microphone for Sah Chess in System Settings > Privacy & Security.',
+              error: 'Microphone permission denied. Enable Microphone for GrandSquare Chess in System Settings > Privacy & Security.',
             };
           }
         } else if (micStatus === 'denied' || micStatus === 'restricted') {
           return {
             ok: false,
-            error: 'Microphone permission denied. Enable Microphone for Sah Chess in System Settings > Privacy & Security.',
+            error: 'Microphone permission denied. Enable Microphone for GrandSquare Chess in System Settings > Privacy & Security.',
           };
         }
       } catch {
@@ -364,7 +364,7 @@ async function createWindow() {
     height: 860,
     minWidth: 420,
     minHeight: 680,
-    title: 'Sah Chess',
+    title: 'GrandSquare Chess',
     backgroundColor: '#080c11',
     autoHideMenuBar: true,
     webPreferences: {

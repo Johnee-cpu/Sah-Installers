@@ -48,12 +48,12 @@ final class MacSpeechRunner {
                             self.beginRecognitionLoop()
                         }
                     } else {
-                        emitJSON(["error": "Microphone access denied. Enable Microphone for Sah Chess in System Settings > Privacy & Security.", "fatal": true])
+                        emitJSON(["error": "Microphone access denied. Enable Microphone for GrandSquare Chess in System Settings > Privacy & Security.", "fatal": true])
                         exit(1)
                     }
                 }
             case .denied, .restricted:
-                emitJSON(["error": "Speech Recognition access denied. Enable Speech Recognition for Sah Chess in System Settings > Privacy & Security.", "fatal": true])
+                emitJSON(["error": "Speech Recognition access denied. Enable Speech Recognition for GrandSquare Chess in System Settings > Privacy & Security.", "fatal": true])
                 exit(1)
             default:
                 emitJSON(["error": "Speech Recognition not authorized.", "fatal": true])
