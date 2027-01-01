@@ -55,7 +55,7 @@
       ],
       "extendInfo": {
         "NSMicrophoneUsageDescription": "GrandSquare Chess uses your microphone for hands-free voice chess moves and accessibility controls.",
-        "NSSpeechRecognitionUsageDescription": "GrandSquare Chess uses Apple Speech Recognition to understand spoken chess moves in 9 languages."
+        "NSSpeechRecognitionUsageDescription": "GrandSquare Chess uses Apple Speech Recognition to understand spoken chess moves in 12 languages."
       },
       "identity": null
     }
